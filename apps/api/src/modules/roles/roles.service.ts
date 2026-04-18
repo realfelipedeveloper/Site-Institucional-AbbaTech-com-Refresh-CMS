@@ -19,6 +19,11 @@ export class RolesService {
             permission: true,
           },
         },
+        users: {
+          include: {
+            user: true,
+          },
+        },
         sectionScopes: true,
       },
       orderBy: {
@@ -34,6 +39,11 @@ export class RolesService {
         permissions: {
           include: {
             permission: true,
+          },
+        },
+        users: {
+          include: {
+            user: true,
           },
         },
         sectionScopes: true,

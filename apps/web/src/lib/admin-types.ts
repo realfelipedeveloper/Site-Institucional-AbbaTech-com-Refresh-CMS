@@ -140,6 +140,7 @@ export type FormSubmissionSummary = {
 
 export type RoleSummary = {
   id: string;
+  projectId: string;
   name: string;
   code: string;
   description: string | null;
@@ -162,5 +163,33 @@ export type RoleSummary = {
     sectionId: string;
     canManage: boolean;
     canPublish: boolean;
+  }>;
+};
+
+export type UserSummary = {
+  id: string;
+  projectId: string;
+  name: string;
+  email: string;
+  username: string | null;
+  status: string;
+  createdAt: string;
+  updatedAt: string;
+  project: {
+    id: string;
+    name: string;
+    code: string;
+  };
+  roles: Array<{
+    role: {
+      id: string;
+      name: string;
+      code: string;
+      permissions?: Array<{
+        permission: {
+          code: string;
+        };
+      }>;
+    };
   }>;
 };

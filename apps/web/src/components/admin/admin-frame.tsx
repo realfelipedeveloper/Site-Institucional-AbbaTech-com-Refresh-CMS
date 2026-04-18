@@ -12,6 +12,7 @@ type AdminFrameProps = {
 
 const navigationItems = [
   { href: '/admin', label: 'Dashboard' },
+  { href: '/admin/users', label: 'Usuarios' },
   { href: '/admin/roles', label: 'Perfis e RBAC' },
   { href: '/admin/sections', label: 'Secoes' },
   { href: '/admin/content-types', label: 'Tipos de conteudo' },

@@ -56,7 +56,7 @@ export function RolesClient() {
               key: 'permissions',
               header: 'Permissoes',
               render: (item: RoleSummary) =>
-                item.permissions
+                (item.permissions ?? [])
                   .map((permission: RoleSummary['permissions'][number]) => permission.permission.code)
                   .join(', ') ||
                 'Sem permissao',
@@ -65,17 +65,19 @@ export function RolesClient() {
               key: 'users',
               header: 'Usuarios',
               render: (item: RoleSummary) =>
-                item.users
+                (item.users ?? [])
                   .map((entry: RoleSummary['users'][number]) => entry.user.email)
                   .join(', ') || 'Sem usuarios',
             },
             {
               key: 'scopes',
               header: 'Escopos de secao',
-              render: (item: RoleSummary) =>
-                item.sectionScopes.length
-                  ? `${item.sectionScopes.length} secoes configuradas`
-                  : 'Sem escopo',
+              render: (item: RoleSummary) => {
+                const sectionScopes = item.sectionScopes ?? [];
+                return sectionScopes.length
+                  ? `${sectionScopes.length} secoes configuradas`
+                  : 'Sem escopo';
+              },
             },
           ]}
           emptyMessage="Nenhum perfil encontrado."
