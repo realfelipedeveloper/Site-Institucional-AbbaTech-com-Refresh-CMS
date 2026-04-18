@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# Environment
+.env*
+**/.env*
+
+# Logs
+logs/
+*.log
+*.out
+*.err
+*.pid
+*.pid.lock
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build output and caches
+.next/
+dist/
+.turbo/
+coverage/
+.cache/
+.eslintcache
+.swc/
+.vercel/
+
+# TypeScript
+*.tsbuildinfo
+
+# Runtime / generated app data
+apps/api/uploads/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

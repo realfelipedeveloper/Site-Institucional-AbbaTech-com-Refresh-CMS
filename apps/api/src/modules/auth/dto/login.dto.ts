@@ -1,0 +1,18 @@
+import { IsNotEmpty, IsString, MaxLength } from 'class-validator';
+
+export class LoginDto {
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(60)
+  projectCode!: string;
+
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(255)
+  identifier!: string;
+
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(255)
+  password!: string;
+}

@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-brand-sand text-brand-ink antialiased;
+}
+
+a {
+  @apply text-brand-teal transition-colors;
+}
+
+a:hover {
+  @apply text-brand-ink;
+}
