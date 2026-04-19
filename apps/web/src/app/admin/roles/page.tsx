@@ -1,5 +1,6 @@
-import { RolesClient } from '@/components/admin/roles-client';
+import { redirect } from 'next/navigation';
+import { refreshRoutes } from '@/lib/refresh-paths';
 
 export default function AdminRolesPage() {
-  return <RolesClient />;
+  redirect(refreshRoutes.roles);
 }

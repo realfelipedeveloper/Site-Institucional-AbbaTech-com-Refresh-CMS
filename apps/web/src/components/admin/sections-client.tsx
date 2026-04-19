@@ -117,7 +117,7 @@ export function SectionsClient() {
   return (
     <div className="space-y-8">
       <ResourceSection
-        description="Secoes estruturam a navegacao, os slugs amigaveis e o escopo administrativo do portal."
+        description="Secoes estruturam a navegacao, os slugs amigaveis e a organizacao editorial do portal."
         eyebrow="Estrutura"
         title="Nova secao"
       >

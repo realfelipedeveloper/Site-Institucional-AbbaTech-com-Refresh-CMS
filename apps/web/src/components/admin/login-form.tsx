@@ -3,11 +3,13 @@
 import { FormEvent, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { loginRequest } from '@/lib/admin-api';
+import { DEFAULT_PROJECT_CODE } from '@/lib/platform-paths';
 import { setAdminSession } from '@/lib/admin-session';
+import { refreshRoutes } from '@/lib/refresh-paths';
 
 export function LoginForm() {
   const router = useRouter();
-  const [projectCode, setProjectCode] = useState('demo');
+  const [projectCode, setProjectCode] = useState(DEFAULT_PROJECT_CODE);
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -26,12 +28,12 @@ export function LoginForm() {
       });
 
       setAdminSession(session);
-      router.replace('/admin');
+      router.replace(refreshRoutes.dashboard);
     } catch (requestError) {
       setError(
         requestError instanceof Error
           ? requestError.message
-          : 'Nao foi possivel autenticar no CMS.',
+          : 'Nao foi possivel autenticar no Refresh.',
       );
     } finally {
       setSubmitting(false);
@@ -45,7 +47,7 @@ export function LoginForm() {
         <input
           className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none ring-0 focus:border-brand-teal"
           onChange={(event) => setProjectCode(event.target.value)}
-          placeholder="ex: demo"
+          placeholder={`ex: ${DEFAULT_PROJECT_CODE}`}
           type="text"
           value={projectCode}
         />

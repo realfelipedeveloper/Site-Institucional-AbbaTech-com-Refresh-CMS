@@ -1,7 +1,7 @@
 'use client';
 
 import { FormEvent, useMemo, useState } from 'react';
-import { getPublicApiOrigin } from '@/lib/admin-api';
+import { getPublicApiOrigin } from '@/lib/platform-paths';
 
 type PublicFormField = {
   id: string;

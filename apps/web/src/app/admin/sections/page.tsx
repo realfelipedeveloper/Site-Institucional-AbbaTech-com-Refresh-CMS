@@ -1,5 +1,6 @@
-import { SectionsClient } from '@/components/admin/sections-client';
+import { redirect } from 'next/navigation';
+import { refreshRoutes } from '@/lib/refresh-paths';
 
 export default function AdminSectionsPage() {
-  return <SectionsClient />;
+  redirect(refreshRoutes.sections);
 }

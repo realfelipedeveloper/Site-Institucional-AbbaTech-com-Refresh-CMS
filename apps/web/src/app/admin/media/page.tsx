@@ -1,5 +1,6 @@
-import { MediaClient } from '@/components/admin/media-client';
+import { redirect } from 'next/navigation';
+import { refreshRoutes } from '@/lib/refresh-paths';
 
 export default function AdminMediaPage() {
-  return <MediaClient />;
+  redirect(refreshRoutes.media);
 }

@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { ContentCard } from '@/components/portal/content-card';
+import { portalPath } from '@/lib/platform-paths';
 import { getPublicLanding } from '@/lib/public-api';
 
 export const dynamic = 'force-dynamic';
@@ -44,7 +45,7 @@ export default async function ProjectLandingPage({
             </ul>
             <a
               className="mt-6 inline-flex rounded-2xl border border-[#d9cbb6] px-4 py-2 text-sm font-semibold text-brand-ink hover:border-brand-teal"
-              href={`/${projectCode}/forms/contato`}
+              href={portalPath(`/${projectCode}/forms/contato`)}
             >
               Abrir formulario publico
             </a>

@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { PublicForm } from '@/components/portal/public-form';
+import { PUBLIC_API_BASE_URL } from '@/lib/platform-paths';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,8 +24,7 @@ type PublicFormResponse = {
 };
 
 async function getPublicForm(projectCode: string, slug: string) {
-  const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:3011/api';
-  const response = await fetch(`${apiBase}/forms/public/${projectCode}/${slug}`, {
+  const response = await fetch(`${PUBLIC_API_BASE_URL}/forms/public/${projectCode}/${slug}`, {
     cache: 'no-store',
   });
 

@@ -1,7 +1,8 @@
 'use client';
 
 import { FormEvent, useEffect, useMemo, useState } from 'react';
-import { apiRequest, getPublicApiOrigin } from '@/lib/admin-api';
+import { apiRequest } from '@/lib/admin-api';
+import { getPublicApiOrigin } from '@/lib/platform-paths';
 import {
   ContentDetail,
   ContentSummary,

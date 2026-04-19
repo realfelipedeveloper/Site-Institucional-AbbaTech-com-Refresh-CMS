@@ -1,8 +1,9 @@
 'use client';
 
 import { FormEvent, useEffect, useState } from 'react';
-import { apiRequest, getPublicApiOrigin } from '@/lib/admin-api';
+import { apiRequest } from '@/lib/admin-api';
 import { MediaSummary, ProjectSummary } from '@/lib/admin-types';
+import { getPublicApiOrigin } from '@/lib/platform-paths';
 import { ResourceSection } from './resource-section';
 import { ResourceTable } from './resource-table';
 

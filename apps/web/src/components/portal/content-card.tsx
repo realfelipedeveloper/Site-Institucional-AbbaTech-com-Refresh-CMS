@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { portalPath } from '@/lib/platform-paths';
 import { getPublicAssetUrl } from '@/lib/public-api';
 import { PublicContentCard } from '@/lib/public-types';
 
@@ -30,7 +31,7 @@ export function ContentCard({ content, projectCode }: ContentCardProps) {
         </p>
         <Link
           className="mt-5 inline-flex rounded-2xl border border-[#d9cbb6] px-4 py-2 text-sm font-semibold text-brand-ink hover:border-brand-teal"
-          href={`/${projectCode}/content/${content.slug}`}
+          href={portalPath(`/${projectCode}/content/${content.slug}`)}
         >
           Ler conteudo
         </Link>
