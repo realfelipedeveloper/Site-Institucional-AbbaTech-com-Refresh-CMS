@@ -58,6 +58,10 @@ export function AdminFrame({ children }: AdminFrameProps) {
     return `${user.projectCode.toUpperCase()} • ${user.roles.join(', ') || 'sem perfil'}`;
   }, [user]);
 
+  if (isLoginPage) {
+    return children;
+  }
+
   if (!ready) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#f5f0e8]">
@@ -66,10 +70,6 @@ export function AdminFrame({ children }: AdminFrameProps) {
         </div>
       </div>
     );
-  }
-
-  if (isLoginPage) {
-    return children;
   }
 
   return (
