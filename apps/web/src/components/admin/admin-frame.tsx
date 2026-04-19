@@ -5,19 +5,20 @@ import { usePathname, useRouter } from 'next/navigation';
 import { ReactNode, useEffect, useMemo, useState } from 'react';
 import { clearAdminSession, getAdminSession } from '@/lib/admin-session';
 import { AdminSessionUser } from '@/lib/admin-types';
+import { refreshRoutes } from '@/lib/refresh-paths';
 
 type AdminFrameProps = {
   children: ReactNode;
 };
 
 const navigationItems = [
-  { href: '/admin', label: 'Dashboard' },
-  { href: '/admin/roles', label: 'Perfis e RBAC' },
-  { href: '/admin/sections', label: 'Secoes' },
-  { href: '/admin/content-types', label: 'Tipos de conteudo' },
-  { href: '/admin/media', label: 'Midia' },
-  { href: '/admin/content', label: 'Conteudo' },
-  { href: '/admin/forms', label: 'Formularios' },
+  { href: refreshRoutes.dashboard, label: 'Dashboard' },
+  { href: refreshRoutes.roles, label: 'Perfis e RBAC' },
+  { href: refreshRoutes.sections, label: 'Secoes' },
+  { href: refreshRoutes.contentTypes, label: 'Tipos de conteudo' },
+  { href: refreshRoutes.media, label: 'Midia' },
+  { href: refreshRoutes.content, label: 'Conteudo' },
+  { href: refreshRoutes.forms, label: 'Formularios' },
 ];
 
 export function AdminFrame({ children }: AdminFrameProps) {
@@ -26,14 +27,14 @@ export function AdminFrame({ children }: AdminFrameProps) {
   const [ready, setReady] = useState(false);
   const [user, setUser] = useState<AdminSessionUser | null>(null);
 
-  const isLoginPage = pathname === '/admin/login';
+  const isLoginPage = pathname === refreshRoutes.login || pathname === '/admin/login';
 
   useEffect(() => {
     const session = getAdminSession();
 
     if (isLoginPage) {
       if (session) {
-        router.replace('/admin');
+        router.replace(refreshRoutes.dashboard);
       } else {
         setReady(true);
       }
@@ -41,7 +42,7 @@ export function AdminFrame({ children }: AdminFrameProps) {
     }
 
     if (!session) {
-      router.replace('/admin/login');
+      router.replace(refreshRoutes.login);
       return;
     }
 
@@ -51,7 +52,7 @@ export function AdminFrame({ children }: AdminFrameProps) {
 
   const subtitle = useMemo(() => {
     if (!user) {
-      return 'CMS';
+      return 'Refresh';
     }
 
     return `${user.projectCode.toUpperCase()} • ${user.roles.join(', ') || 'sem perfil'}`;
@@ -61,7 +62,7 @@ export function AdminFrame({ children }: AdminFrameProps) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#f5f0e8]">
         <div className="rounded-2xl border border-[#ded4c6] bg-white px-6 py-4 text-sm text-slate-600 shadow-sm">
-          Carregando area administrativa...
+          Carregando o Refresh...
         </div>
       </div>
     );
@@ -78,7 +79,7 @@ export function AdminFrame({ children }: AdminFrameProps) {
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#91d9cf]">
             Portal Refresh
           </p>
-          <h1 className="mt-3 text-2xl font-black">Admin Console</h1>
+          <h1 className="mt-3 text-2xl font-black">Refresh Console</h1>
           <p className="mt-2 text-sm text-[#d8ebe8]">{subtitle}</p>
 
           <nav className="mt-10 space-y-2">
@@ -104,7 +105,7 @@ export function AdminFrame({ children }: AdminFrameProps) {
           <div className="mt-10 rounded-3xl border border-white/10 bg-white/5 p-4 text-sm text-[#d8ebe8]">
             <p className="font-semibold text-white">Estado atual</p>
             <p className="mt-2 leading-6">
-              Esta fundacao ja conversa com a API real e serve como base do CMS multi-projeto.
+              Esta fundacao ja conversa com a API real e serve como base do Refresh multi-projeto.
             </p>
           </div>
 
@@ -112,7 +113,7 @@ export function AdminFrame({ children }: AdminFrameProps) {
             className="mt-6 w-full rounded-2xl border border-white/15 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
             onClick={() => {
               clearAdminSession();
-              router.replace('/admin/login');
+              router.replace(refreshRoutes.login);
             }}
             type="button"
           >

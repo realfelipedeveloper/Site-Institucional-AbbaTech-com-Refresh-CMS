@@ -61,7 +61,7 @@ export function DashboardClient() {
   if (!data) {
     return (
       <div className="rounded-3xl border border-[#d9cbb6] bg-white p-6 text-sm text-slate-600 shadow-sm">
-        Carregando indicadores e modulos do CMS...
+        Carregando indicadores e modulos do Refresh...
       </div>
     );
   }
@@ -76,7 +76,7 @@ export function DashboardClient() {
         />
         <ResourceCard
           title="Perfis"
-          description="Papéis, permissões e governança administrativa."
+          description="Papeis, permissoes e governanca do Refresh."
           value={String(data.roles.length)}
         />
         <ResourceCard

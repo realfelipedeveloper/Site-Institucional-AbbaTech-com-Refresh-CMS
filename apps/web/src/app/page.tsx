@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { DEFAULT_PROJECT_CODE, getPublicApiOrigin, portalPath } from '@/lib/platform-paths';
+import { refreshRoutes } from '@/lib/refresh-paths';
 
 export default function HomePage() {
   return (
@@ -7,31 +9,31 @@ export default function HomePage() {
         <div className="grid gap-10 md:grid-cols-[1.2fr_0.8fr]">
           <div>
             <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-brand-teal">
-              Refresh Portal + CMS
+              Portal + Refresh
             </p>
             <h1 className="max-w-3xl text-5xl font-black leading-tight">
               Fundacao inicial da nova plataforma editorial reutilizavel.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-700">
-              Esta aplicacao serve como base para os futuros portais institucionais e seus CMS
-              administrativos, derivada da analise do legado mas desacoplada dele.
+              Esta aplicacao serve como base para os futuros portais institucionais e seus
+              paineis Refresh, derivada da analise do legado mas desacoplada dele.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 className="rounded-2xl bg-brand-teal px-5 py-3 text-sm font-semibold text-white hover:bg-brand-ink"
-                href="/admin/login"
+                href={refreshRoutes.login}
               >
-                Entrar no admin
+                Entrar no Refresh
               </Link>
               <a
                 className="rounded-2xl border border-[#d9cbb6] bg-white px-5 py-3 text-sm font-semibold text-brand-ink hover:border-brand-teal"
-                href="http://localhost:3011/api/health"
+                href={`${getPublicApiOrigin()}/api/health`}
               >
                 Ver healthcheck da API
               </a>
               <a
                 className="rounded-2xl border border-[#d9cbb6] bg-white px-5 py-3 text-sm font-semibold text-brand-ink hover:border-brand-teal"
-                href="/demo"
+                href={portalPath(`/${DEFAULT_PROJECT_CODE}`)}
               >
                 Abrir portal publico
               </a>
@@ -42,7 +44,7 @@ export default function HomePage() {
             <ul className="mt-4 space-y-3 text-sm text-slate-700">
               <li>Media e upload seguro</li>
               <li>Formularios transacionais</li>
-              <li>Telas CRUD do admin</li>
+              <li>Telas CRUD do Refresh</li>
               <li>Portal publico com consumo editorial</li>
               <li>Observabilidade e CI/CD</li>
             </ul>

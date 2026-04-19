@@ -1,5 +1,6 @@
-import { ContentClient } from '@/components/admin/content-client';
+import { redirect } from 'next/navigation';
+import { refreshRoutes } from '@/lib/refresh-paths';
 
 export default function AdminContentPage() {
-  return <ContentClient />;
+  redirect(refreshRoutes.content);
 }

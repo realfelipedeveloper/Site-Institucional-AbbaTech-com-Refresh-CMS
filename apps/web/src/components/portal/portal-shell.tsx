@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { portalPath } from '@/lib/platform-paths';
 import { PublicNavigationResponse } from '@/lib/public-types';
 
 type PortalShellProps = {
@@ -24,7 +25,10 @@ export function PortalShell({
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-brand-teal">
               {projectCode}
             </p>
-            <Link href={`/${projectCode}`} className="mt-2 block text-3xl font-black text-brand-ink">
+            <Link
+              href={portalPath(`/${projectCode}`)}
+              className="mt-2 block text-3xl font-black text-brand-ink"
+            >
               {title}
             </Link>
           </div>
@@ -39,7 +43,7 @@ export function PortalShell({
                 return (
                   <Link
                     key={section.id}
-                    href={`/${projectCode}/section/${primarySlug}`}
+                    href={portalPath(`/${projectCode}/section/${primarySlug}`)}
                     className="rounded-2xl border border-[#d9cbb6] bg-white px-4 py-2 text-sm font-semibold text-brand-ink transition hover:border-brand-teal"
                   >
                     {section.menuLabel ?? section.name}
@@ -50,7 +54,7 @@ export function PortalShell({
               return (
                 <div key={section.id} className="group relative">
                   <Link
-                    href={`/${projectCode}/section/${primarySlug}`}
+                    href={portalPath(`/${projectCode}/section/${primarySlug}`)}
                     className="flex rounded-2xl border border-[#d9cbb6] bg-white px-4 py-2 text-sm font-semibold text-brand-ink transition hover:border-brand-teal"
                   >
                     <span>{section.menuLabel ?? section.name}</span>
@@ -66,7 +70,7 @@ export function PortalShell({
                       return (
                         <Link
                           key={child.id}
-                          href={`/${projectCode}/section/${childSlug}`}
+                          href={portalPath(`/${projectCode}/section/${childSlug}`)}
                           className="block rounded-xl px-3 py-2 text-sm font-medium text-brand-ink transition hover:bg-[#eef8f6] hover:text-[#0f5d59]"
                         >
                           {child.menuLabel ?? child.name}

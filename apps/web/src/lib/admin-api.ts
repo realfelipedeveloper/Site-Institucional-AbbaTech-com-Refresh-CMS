@@ -1,10 +1,8 @@
 'use client';
 
 import { clearAdminSession, getAdminSession } from './admin-session';
+import { getPublicApiOrigin, PUBLIC_API_BASE_URL } from './platform-paths';
 import { AdminSession } from './admin-types';
-
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:3011/api';
 
 type RequestOptions = RequestInit & {
   auth?: boolean;
@@ -18,7 +16,7 @@ export async function apiRequest<T>(
   const session = auth ? getAdminSession() : null;
   const isFormData = typeof FormData !== 'undefined' && body instanceof FormData;
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const response = await fetch(`${PUBLIC_API_BASE_URL}${path}`, {
     ...rest,
     body,
     headers: {
@@ -54,10 +52,6 @@ export async function apiRequest<T>(
   }
 
   return (await safeJson(response)) as T;
-}
-
-export function getPublicApiOrigin() {
-  return API_BASE_URL.replace(/\/api$/, '');
 }
 
 export function loginRequest(payload: {
